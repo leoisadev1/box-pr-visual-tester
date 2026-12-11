@@ -67,7 +67,8 @@ jobs:
         run: npx tsx src/ci.ts serve
 
       - name: Inspect mobile (390x844) & desktop (1440x900)
-        run: npx tsx src/ci.ts inspect
+        # The recording is renamed from the temp dir into .visual-qa/out; on Instabox /tmp is another filesystem.
+        run: mkdir -p .visual-qa/tmp && TMPDIR="$PWD/.visual-qa/tmp" npx tsx src/ci.ts inspect
 
       - name: Upload screenshots as a workflow artifact
         uses: actions/upload-artifact@v7
