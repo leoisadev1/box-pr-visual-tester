@@ -54,6 +54,13 @@ jobs:
         if: steps.prepare.outputs.mode == 'box'
         run: npx tsx src/ci.ts restore
 
+      - name: Cache Playwright browsers (local mode)
+        if: steps.prepare.outputs.mode == 'local'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install Chromium (local mode)
         if: steps.prepare.outputs.mode == 'local'
         run: npx playwright-core install --with-deps chromium
