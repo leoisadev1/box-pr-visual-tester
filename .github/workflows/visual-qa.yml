@@ -22,7 +22,7 @@ concurrency:
 jobs:
   visual-qa:
     # Fork PRs fall back to GitHub-hosted so strangers can't spend Instabox credits.
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'instabox-medium' }}
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'instabox-large' }}
     timeout-minutes: 15
     env:
       UPSTASH_BOX_API_KEY: ${{ secrets.UPSTASH_BOX_API_KEY }}
