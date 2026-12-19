@@ -170,6 +170,8 @@ export function renderComment({
   const bm = before.reports.mobile;
   const am = after.reports.mobile;
   const status = (r: CheckoutReport) => (r.status === "pass" ? "PASS" : "FAIL");
+  const branchStatus = (run: BranchRun) =>
+    VIEWPORT_NAMES.every((name) => run.reports[name].status === "pass") ? "PASS" : "FAIL";
   let mobileShots: string[];
   let desktopShots: string[];
   switch (shots.kind) {
@@ -214,7 +216,7 @@ export function renderComment({
     COMMENT_MARKER,
     `## Visual Review: ${verdict.status.toUpperCase()}`,
     "",
-    `PR #${prNumber}. **${status(bm)} on \`${before.label}\`, ${status(am)} on \`${after.label}\`.** Checked in ${checkedIn} at 390x844 and 1440x900.`,
+    `PR #${prNumber}. **${branchStatus(before)} on \`${before.label}\`, ${branchStatus(after)} on \`${after.label}\`.** Checked in ${checkedIn} at 390x844 and 1440x900.`,
     "",
     ...mobileShots,
     "",
